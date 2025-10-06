@@ -1,52 +1,51 @@
 #include <iostream>
+#include <cstring>
+using namespace std;
 
-// 1. Define the Vector2D class
-class Vector2D {
-private:
-    double x;
-    double y;
+class Flight{
+    private:
+    int flight_no;
+    char destination[50];
+    float distance;
+    float fuel;
 
-public:
-    // Constructor
-    Vector2D(double x_coord = 0.0, double y_coord = 0.0) : x(x_coord), y(y_coord) {}
-
-    // 2. Overload the Addition Operator (+)
-    // This allows us to write: V3 = V1 + V2;
-    Vector2D operator+(const Vector2D& other) const {
-        // Creates and returns a new Vector2D object
-        return Vector2D(x + other.x, y + other.y);
+    void calculate_fuel(){
+        if (distance <= 1000)
+            fuel=500;
+        else if (distance <= 2000)
+            fuel=1100;
+        else
+            fuel=2200;
+    }
+    public:
+    Flight(){
+        flight_no = 0;
+        strcpy(destination, "unknown");
+        distance=500;
+        fuel=0;
     }
 
-    // 3. Declare the Stream Insertion Operator (<<) as a friend
-    // The 'friend' keyword gives the function access to private members (x and y)
-    friend std::ostream& operator<<(std::ostream& os, const Vector2D& vec);
+    void information_entry(){
+        cout<<"Enter Flight Number: "<<endl;
+        cin>>flight_no;
+        cout<<"Enter Destination: "<<endl;
+        cin.ignore();
+        cin.getline(destination,50);
+        cout<<"Enter Distance: "<<endl;
+        cin>>distance;
+        calculate_fuel();
+    }
+
+    void display_info(){
+        cout<<"Flight Number: "<< flight_no <<endl;
+        cout<<"Destination: "<<destination<<endl;
+        cout<<"Distance: "<<distance<<endl;
+        cout<<"Fuel Required: "<<fuel<<endl;
+    }
 };
-
-// 4. Implement the Stream Insertion Operator (<<)
-// This allows us to write: std::cout << V1;
-std::ostream& operator<<(std::ostream& os, const Vector2D& vec) {
-    os << "(" << vec.x << ", " << vec.y << ")";
-    return os;
-}
-
-// --- Main function to demonstrate the overloaded operators ---
-int main() {
-    // Create two Vector2D objects
-    Vector2D vec1(5.0, 3.0);
-    Vector2D vec2(2.5, 1.5);
-
-    // Demonstration of overloaded '<<' operator
-    std::cout << "Vector 1 (V1): " << vec1 << std::endl;
-    std::cout << "Vector 2 (V2): " << vec2 << std::endl;
-
-    // Demonstration of overloaded '+' operator
-    // This calls the 'operator+' member function: vec1.operator+(vec2)
-    Vector2D vec_sum = vec1 + vec2;
-
-    std::cout << "\n--- Overloading '+' and '<<' ---" << std::endl;
-    std::cout << "Sum (V1 + V2): " << vec_sum << std::endl;
-
-    // Expected output: (7.5, 4.5)
-
+int main(){
+    Flight f1;
+    f1.information_entry();
+    f1.display_info();
     return 0;
 }

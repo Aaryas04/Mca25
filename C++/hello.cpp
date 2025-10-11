@@ -6,13 +6,13 @@ class Distance{
     int m;
 
     public:
-    //Default constructor
+
     Distance(){
         int km=0;
         int m =0;
     }
 
-    //Parameterized constructor
+    
     Distance(int kilometer,int meter){
         km = kilometer;
         m = meter;
